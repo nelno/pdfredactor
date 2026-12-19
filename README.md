@@ -32,6 +32,7 @@ python redact.py letters\ --leave-ending 4        :: keep the last 4 digits visi
 - After saving, the script OCRs the output again and prints `VERIFY FAILED` (exit code 1) if a number is still readable.
 - A page with no recognisable text is flagged. Look at those pages by eye.
 - Always spot-check the output, especially poor-quality scans. OCR can miss a blurry number both times.
-- With `--leave-ending`, the cut is estimated from the OCR word box, so the first visible digit may be slightly clipped.
-- Vertical text can't be cut reliably, so the whole word is hidden.
+- With `--leave-ending`, the cut between hidden and visible digits is measured from the gaps between glyphs (falling back to a second OCR pass over just that number, then to an estimate). Pages that used an estimate are flagged; check them by eye.
+- Upside-down scans are detected per page, so the visible digits are still the last ones. A page with no evidence uses the previous page's direction.
+- Sideways text can't be cut reliably, so the whole number is hidden.
 - PDF metadata (title and so on) is cleared in the output.
